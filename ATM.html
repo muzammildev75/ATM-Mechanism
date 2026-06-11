@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        var ATMBalance = 60000
+        var userAccountBalance = 100000
+        do{
+            var amount = Number(prompt("Enter amount"));
+            var userExactAmount = amount;
+            if(!isNaN(amount) && amount > 0){
+                if(amount <= 50000){
+                    if(amount % 500 == 0){
+                        if(amount <= ATMBalance && amount <= userAccountBalance){
+                            var note5000 = Math.floor(amount / 5000);
+                            amount = amount - (note5000 * 5000);
+           
+                            var note1000 = Math.floor(amount / 1000);
+                            amount = amount - (note1000 * 1000);
+                           
+                            var note500 = Math.floor(amount / 500);
+                            amount = amount - (note500 * 500);
+                            console.log(note5000 + " x 5000 + " + note1000 + " x 1000 + " + note500 + " x 500");
+                           
+                            ATMBalance = ATMBalance - userExactAmount;
+                            userAccountBalance = userAccountBalance - userExactAmount;
+                            console.log("ATM balance is = "+ ATMBalance);
+                            console.log("Your account balance is = "+ userAccountBalance);
+
+                           
+                        }else{
+                            console.log("ATM only have " + ATMBalance + " pkr and you account balance is "+userAccountBalance);
+                           
+                        }
+                       
+                    }else{
+                        console.log("Please enter an amount mulple of 500.");
+                    }
+                }else{
+                    console.log("Your daily widthraw limit is 50000");
+                }    
+            }else{
+                console.log("You can only enter a number.")
+            }
+            var user = prompt("Do you want to make an another transaction? yes or no.")
+        }while(user == "yes" || user == "Yes" || user == "YES")
+    </script>
+</head>
+<body>
+   
+</body>
+</html>
